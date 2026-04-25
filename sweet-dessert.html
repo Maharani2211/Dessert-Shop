@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Dessert</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fff5f7;
+}
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ff6b81;
+    color: white;
+    padding: 15px;
+}
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+}
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: url('https://source.unsplash.com/1200x500/?dessert') no-repeat center/cover;
+    color: white;
+}
+.hero button {
+    padding: 10px 20px;
+    background: #ff4757;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+.produk {
+    padding: 40px;
+    text-align: center;
+}
+.produk-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    width: 200px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+.card button {
+    background: #ff6b81;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+.keranjang {
+    padding: 40px;
+    background: #ffecec;
+}
+.checkout-btn {
+    margin-top: 20px;
+    padding: 12px 20px;
+    background: #25D366;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+footer {
+    background: #ff6b81;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<div class="logo">🍰 Sweet Dessert</div>
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#produk">Produk</a></li>
+<li><a href="#">Kategori</a></li>
+<li><a href="#keranjang">Keranjang (<span id="cart-count">0</span>)</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Selamat Datang di Toko Online</h1>
+<p>Nikmati berbagai dessert manis favoritmu!</p>
+<button onclick="scrollToProduk()">Belanja Sekarang</button>
+</section>
+
+<section id="produk" class="produk">
+<h2>Menu Kami</h2>
+<div class="produk-container">
+
+<div class="card">
+<img src="https://source.unsplash.com/200x200/?cheesecake">
+<h3>Cheese Sweet Cake</h3>
+<p>Rp 20.000</p>
+<button onclick="tambahKeranjang('Cheese Sweet Cake')">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/200x200/?chocolate-cake">
+<h3>Choco Sweet Cake</h3>
+<p>Rp 20.000</p>
+<button onclick="tambahKeranjang('Choco Sweet Cake')">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/200x200/?matcha-cake">
+<h3>Matcha Sweet Cake</h3>
+<p>Rp 20.000</p>
+<button onclick="tambahKeranjang('Matcha Sweet Cake')">Tambah ke Keranjang</button>
+</div>
+
+<div class="card">
+<img src="https://source.unsplash.com/200x200/?tiramisu">
+<h3>Tiramisu Sweet Cake</h3>
+<p>Rp 20.000</p>
+<button onclick="tambahKeranjang('Tiramisu Sweet Cake')">Tambah ke Keranjang</button>
+</div>
+
+</div>
+</section>
+
+<section id="keranjang" class="keranjang">
+<h2>Keranjang Belanja</h2>
+<ul id="cart-list"></ul>
+<button onclick="checkoutWhatsApp()" class="checkout-btn">Checkout via WhatsApp</button>
+</section>
+
+<footer>
+<p>📞 083821158065</p>
+<p>📍 Kp Rancakihiang Rt 001/Rw 009</p>
+<p>🕒 Jam Buka: 10:00 - 18:00</p>
+<p>© 2026 Sweet Dessert</p>
+</footer>
+
+<script>
+let cart = [];
+
+function tambahKeranjang(namaProduk) {
+    cart.push(namaProduk);
+    updateKeranjang();
+}
+
+function updateKeranjang() {
+    document.getElementById("cart-count").innerText = cart.length;
+    let list = document.getElementById("cart-list");
+    list.innerHTML = "";
+    cart.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+}
+
+function scrollToProduk() {
+    document.getElementById("produk").scrollIntoView({ behavior: "smooth" });
+}
+
+function checkoutWhatsApp() {
+    if (cart.length === 0) {
+        alert("Keranjang masih kosong!");
+        return;
+    }
+    let nomor = "6283821158065";
+    let pesan = "Halo Sweet Dessert, saya ingin memesan:\n\n";
+    cart.forEach((item, index) => {
+        pesan += (index + 1) + ". " + item + "\n";
+    });
+    pesan += "\nTotal item: " + cart.length;
+    let url = "https://wa.me/" + nomor + "?text=" + encodeURIComponent(pesan);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
