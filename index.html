@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Dessert - Toko Online</title>
+  <style>
+    body {margin:0;font-family:Arial, sans-serif;background:#fff7f8;color:#333}
+    header {background:#ff6f91;color:#fff;padding:15px;display:flex;justify-content:space-between;align-items:center}
+    header h1 {margin:0}
+    nav a {margin:0 10px;color:#fff;text-decoration:none;font-weight:bold}
+    nav a:hover {text-decoration:underline}
+
+    .hero {background:url('https://images.unsplash.com/photo-1551024601-bec78aea704b') center/cover;height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:white;text-shadow:2px 2px 5px rgba(0,0,0,0.5)}
+    .hero h2 {font-size:28px}
+    .hero button {padding:10px 20px;border:none;background:#ff6f91;color:#fff;border-radius:5px;cursor:pointer}
+
+    .container {padding:20px}
+    .products {display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+    .card {background:#fff;padding:15px;border-radius:10px;box-shadow:0 2px 5px rgba(0,0,0,0.1);text-align:center}
+    .card img {width:100%;height:150px;object-fit:cover;border-radius:10px}
+    .card button {margin-top:10px;padding:8px;border:none;background:#ff6f91;color:#fff;border-radius:5px;cursor:pointer}
+
+    .cart {position:fixed;right:0;top:0;width:250px;height:100%;background:#fff;border-left:2px solid #eee;padding:10px;overflow:auto}
+
+    footer {background:#ff6f91;color:#fff;text-align:center;padding:15px;margin-top:20px}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Sweet Dessert</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#produk">Produk</a>
+    <a href="#kategori">Kategori</a>
+    <a href="#keranjang">Keranjang</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Selamat Datang di Toko Online</h2>
+  <button onclick="scrollToProduk()">Lihat Produk</button>
+</section>
+
+<div class="container" id="produk">
+  <h2>Produk Dessert</h2>
+  <div class="products">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1606312619344-ecb2b5d1f2c5">
+      <h3>Brownies</h3>
+      <p>Rp 20.000</p>
+      <button onclick="addToCart('Brownies',20000)">Tambah ke Keranjang</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e">
+      <h3>Cheesecake</h3>
+      <p>Rp 25.000</p>
+      <button onclick="addToCart('Cheesecake',25000)">Tambah ke Keranjang</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1505250469679-203ad9ced0cb">
+      <h3>Banoffee</h3>
+      <p>Rp 22.000</p>
+      <button onclick="addToCart('Banoffee',22000)">Tambah ke Keranjang</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c">
+      <h3>Donut</h3>
+      <p>Rp 15.000</p>
+      <button onclick="addToCart('Donut',15000)">Tambah ke Keranjang</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="cart" id="keranjang">
+  <h3>Keranjang</h3>
+  <ul id="cartList"></ul>
+  <p>Total: Rp <span id="total">0</span></p>
+</div>
+
+<footer>
+  <p>Alamat: Rancakihiang RT001/RW009</p>
+  <p>WhatsApp: 0838-2115-8065</p>
+  <p>Instagram: Sweet Dessert</p>
+  <p>&copy; 2026 Sweet Dessert</p>
+</footer>
+
+<script>
+let total = 0;
+let cartItems = [];
+
+function addToCart(nama,harga){
+  let list = document.getElementById('cartList');
+  let item = document.createElement('li');
+  item.innerText = nama + ' - Rp ' + harga;
+  list.appendChild(item);
+
+  cartItems.push({nama,harga});
+  total += harga;
+  document.getElementById('total').innerText = total;
+}
+
+function scrollToProduk(){
+  document.getElementById('produk').scrollIntoView({behavior:'smooth'});
+}
+
+function orderWA(){
+  if(cartItems.length === 0){
+    alert('Keranjang masih kosong!');
+    return;
+  }
+
+  let pesan = 'Halo, saya ingin pesan:%0A';
+  cartItems.forEach((item,i)=>{
+    pesan += (i+1)+'. '+item.nama+' - Rp '+item.harga+'%0A';
+  });
+  pesan += '%0ATotal: Rp '+total;
+
+  let url = 'https://wa.me/6283821158065?text=' + pesan;
+  window.open(url, '_blank');
+}
+</script>
+
+<div style="position:fixed;bottom:20px;right:20px;">
+  <button onclick="orderWA()" style="background:#25D366;color:white;border:none;padding:15px 20px;border-radius:50px;font-size:16px;cursor:pointer;">
+    Order via WhatsApp
+  </button>
+</div>
+
+</body>
+</html>
